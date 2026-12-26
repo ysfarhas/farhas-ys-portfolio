@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -10,10 +10,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-    <script>document.documentElement.classList.add("js");(function(){try{var d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <script>document.documentElement.classList.add("js");document.documentElement.setAttribute("data-theme","light");</script>
     <style>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
         --bg: #f4f6f9;
         --bg-soft: #eaf0f2;
         --surface: #ffffff;
@@ -38,32 +38,6 @@
         --shadow: 0 18px 44px rgba(11, 31, 58, 0.13);
         --shadow-sm: 0 6px 20px rgba(11, 31, 58, 0.09);
         --radius: 18px;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #081220;
-          --bg-soft: #0b1a2e;
-          --surface: #0e2038;
-          --surface-2: #122a47;
-          --ink: #eef4f8;
-          --ink-2: #b9c9d8;
-          --ink-3: #8498ad;
-          --line: #1e3a56;
-          --teal: #2cb3a6;
-          --teal-deep: #5ccabd;
-          --teal-tint: #123a3d;
-          --amber: #eda93e;
-          --amber-deep: #f2bc57;
-          --amber-tint: #3a2c10;
-          --coral: #ff8a66;
-          --coral-tint: #3d2118;
-          --sky: #5ea8e6;
-          --sky-tint: #122f4a;
-          --plum: #d48ab5;
-          --plum-tint: #331a2b;
-          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-          --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.35);
-        }
       }
       :root[data-theme="light"] {
         color-scheme: light;
@@ -364,7 +338,6 @@
       .jain-feature figcaption span.sub { color: var(--ink-2); font-weight: 700; font-size: 0.92rem; }
       .jain-feature .pill { margin-top: 0; }
       .qual-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
-      @media (prefers-color-scheme: dark) { .pill { color: var(--amber); } }
       .tl-toggle {
         margin-top: 14px; display: inline-flex; align-items: center; gap: 7px; background: none; border: none; cursor: pointer;
         color: var(--teal-deep); font: inherit; font-weight: 800; font-size: 0.9rem; padding: 8px 4px; border-radius: 8px;
@@ -896,10 +869,9 @@
       (function () {
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        /* light / dark mode toggle — starts from the visitor's system preference */
+        /* light / dark mode toggle — always starts in light mode; dark only via the toggle */
         var rootEl = document.documentElement;
         var themeToggle = document.getElementById("themeToggle");
-        var userSetTheme = false;
         function syncToggle() {
           if (!themeToggle) return;
           var dark = rootEl.getAttribute("data-theme") === "dark";
@@ -912,7 +884,6 @@
         syncToggle();
         if (themeToggle) {
           themeToggle.addEventListener("click", function (ev) {
-            userSetTheme = true;
             var next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
             if (!reduced && document.startViewTransition) {
               var x = ev.clientX || window.innerWidth - 60;
@@ -932,11 +903,6 @@
             }
           });
         }
-        var schemeMQ = window.matchMedia("(prefers-color-scheme: dark)");
-        if (schemeMQ.addEventListener) {
-          schemeMQ.addEventListener("change", function (e) { if (!userSetTheme) applyTheme(e.matches ? "dark" : "light"); });
-        }
-
         /* opening intro: remove the node once it has swept away (CSS sweep ends ~1.4s) */
         setTimeout(function () {
           var intro = document.getElementById("intro");
